@@ -4,6 +4,10 @@ Plataforma modular de auditoria de seguridad de aplicaciones web y API:
 interceptar, analizar, modificar, probar y documentar trafico HTTP desde
 una sola interfaz de escritorio.
 
+**Version Pro y descargas oficiales:** https://cyberforge-os.org/vulnforgeth
+
+Si el proyecto te resulta util, **dale una estrella** (boton **Star** arriba a la derecha): ayuda a que mas personas lo encuentren.
+
 > **Uso autorizado unicamente.** Esta herramienta esta pensada para
 > pentesting con autorizacion explicita, laboratorios de practica propios
 > (DVWA, Juice Shop, etc.) e investigacion de seguridad defensiva. El

@@ -11,6 +11,12 @@ una sola interfaz de escritorio.
 > explicitamente autorizado en el proyecto, y bloquea siempre los
 > endpoints de metadata en la nube.
 
+## Capturas
+
+![Dashboard de VulnForgeTH](docs/screenshots/dashboard.png)
+
+![Proxy HTTP/HTTPS de VulnForgeTH](docs/screenshots/proxy.png)
+
 ## Probar la app contra un laboratorio real
 
 `lab/vulnerable_lab_server.py` es un servidor local intencionalmente
@@ -165,6 +171,11 @@ sin vulnerabilidades conocidas pendientes al cierre de la Fase 14.
 todavia una licencia de distribucion propia asignada (ver limitaciones
 de la Fase 14 en el ROADMAP) - es una decision de negocio pendiente
 del autor, no un descuido.
+
+## Apoya el proyecto
+
+Si VulnForgeTH te resulta util, dale una estrella al repositorio (boton **Star**
+arriba a la derecha): ayuda a que mas personas lo encuentren.
 
 ## Licencia
 

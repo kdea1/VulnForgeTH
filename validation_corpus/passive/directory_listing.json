@@ -1,0 +1,28 @@
+[
+  {
+    "id": "apache-autoindex-exposed",
+    "description": "Autoindex real de Apache/nginx (titulo 'Index of' + 'Parent Directory'): debe detectarse directory-listing-exposed.",
+    "method": "GET",
+    "url": "https://lab.test/uploads/",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/html"},
+    "response_body": "<html><head><title>Index of /uploads</title></head><body><h1>Index of /uploads</h1><a href=\"../\">Parent Directory</a><a href=\"backup.zip\">backup.zip</a></body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": ["directory-listing-exposed"],
+    "forbidden_rule_ids": []
+  },
+  {
+    "id": "index-of-articles-is-not-an-autoindex",
+    "description": "Pagina que legitimamente se titula 'Index of articles' pero NO es un autoindex (no hay 'Parent Directory'): NO debe reportarse directory-listing-exposed.",
+    "method": "GET",
+    "url": "https://lab.test/blog",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/html"},
+    "response_body": "<html><head><title>Index of articles</title></head><body><h1>Nuestros articulos</h1><ul><li>Primero</li></ul></body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": ["directory-listing-exposed"]
+  }
+]

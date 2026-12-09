@@ -1,0 +1,6 @@
+# Estos archivos se ejecutan o leen en Linux: fin de linea LF siempre, aunque
+# se clonen en Windows (con CRLF el .sh y el hook fallan con "^M: bad interpreter").
+*.sh               text eol=lf
+*.hook.chroot      text eol=lf
+*.desktop          text eol=lf
+*.yaml             text eol=lf

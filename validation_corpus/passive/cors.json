@@ -1,0 +1,53 @@
+[
+  {
+    "id": "cors-reflects-origin-with-credentials",
+    "description": "La respuesta refleja el Origin de la solicitud con Allow-Credentials: true -> cors-reflects-request-origin.",
+    "method": "GET",
+    "url": "https://api.lab.test/me",
+    "request_headers": {"Origin": "https://evil.test"},
+    "response_headers": {
+      "Access-Control-Allow-Origin": "https://evil.test",
+      "Access-Control-Allow-Credentials": "true",
+      "Content-Type": "application/json"
+    },
+    "response_body": "{\"user\":\"victima\"}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": ["cors-reflects-request-origin"],
+    "forbidden_rule_ids": ["cors-wildcard-with-credentials", "cors-wildcard-origin"]
+  },
+  {
+    "id": "cors-wildcard-with-credentials",
+    "description": "ACAO '*' junto con Allow-Credentials: true -> cors-wildcard-with-credentials.",
+    "method": "GET",
+    "url": "https://api.lab.test/data",
+    "request_headers": {"Origin": "https://evil.test"},
+    "response_headers": {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Credentials": "true",
+      "Content-Type": "application/json"
+    },
+    "response_body": "{\"data\":[]}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": ["cors-wildcard-with-credentials"],
+    "forbidden_rule_ids": ["cors-reflects-request-origin", "cors-wildcard-origin"]
+  },
+  {
+    "id": "cors-locked-down-no-acao",
+    "description": "Respuesta sin ningun encabezado Access-Control-Allow-Origin: NO debe generar hallazgos de CORS (guarda de falsos positivos).",
+    "method": "GET",
+    "url": "https://api.lab.test/public",
+    "request_headers": {"Origin": "https://evil.test"},
+    "response_headers": {"Content-Type": "application/json"},
+    "response_body": "{\"data\":[]}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": [
+      "cors-reflects-request-origin",
+      "cors-wildcard-origin",
+      "cors-wildcard-with-credentials"
+    ]
+  }
+]

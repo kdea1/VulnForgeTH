@@ -1,0 +1,28 @@
+[
+  {
+    "id": "aspnet-viewstate-without-mac",
+    "description": "Formulario ASP.NET con __VIEWSTATE pero sin __VIEWSTATEMAC: debe detectarse aspnet-viewstate-without-mac.",
+    "method": "GET",
+    "url": "https://lab.test/Default.aspx",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/html"},
+    "response_body": "<html><body><form method=\"post\" action=\"Default.aspx\"><input type=\"hidden\" name=\"__VIEWSTATE\" value=\"/wEPDwUKLTEyMzQ1Njc4OWRk\"><input name=\"btn\" type=\"submit\"></form></body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": ["aspnet-viewstate-without-mac"],
+    "forbidden_rule_ids": []
+  },
+  {
+    "id": "aspnet-viewstate-with-mac-is-protected",
+    "description": "Formulario ASP.NET con __VIEWSTATE y __VIEWSTATEMAC: el ViewState esta firmado, NO debe reportarse (guarda de falsos positivos).",
+    "method": "GET",
+    "url": "https://lab.test/Default.aspx",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/html"},
+    "response_body": "<html><body><form method=\"post\" action=\"Default.aspx\"><input type=\"hidden\" name=\"__VIEWSTATE\" value=\"/wEPDwUKLTEyMzQ1Njc4OWRk\"><input type=\"hidden\" name=\"__VIEWSTATEMAC\" value=\"ABCdef123\"><input name=\"btn\" type=\"submit\"></form></body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": ["aspnet-viewstate-without-mac"]
+  }
+]

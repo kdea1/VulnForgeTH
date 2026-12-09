@@ -1,0 +1,145 @@
+[
+  {
+    "id": "jwt-alg-none",
+    "description": "JWT con alg=none en el Authorization: debe detectarse jwt-alg-none (y nada mas).",
+    "method": "GET",
+    "url": "https://api.lab.test/me",
+    "request_headers": {
+      "Authorization": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZG1pbiIsImV4cCI6OTk5OTk5OTk5OX0."
+    },
+    "response_headers": {
+      "Content-Type": "application/json"
+    },
+    "response_body": "{\"ok\":true}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [
+      "jwt-alg-none"
+    ],
+    "forbidden_rule_ids": [
+      "jwt-weak-hmac-secret",
+      "jwt-no-expiration",
+      "jwt-expired-but-sent",
+      "jwt-sensitive-claim"
+    ]
+  },
+  {
+    "id": "jwt-weak-hmac-secret",
+    "description": "JWT HS256 firmado con el secreto debil 'secret': debe confirmarse jwt-weak-hmac-secret.",
+    "method": "GET",
+    "url": "https://api.lab.test/me",
+    "request_headers": {
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ4IiwiZXhwIjo5OTk5OTk5OTk5fQ.cjCrshk3KtUzWJt4BneInUtpK-jB8z-zoYNSpMENO44"
+    },
+    "response_headers": {
+      "Content-Type": "application/json"
+    },
+    "response_body": "{\"ok\":true}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [
+      "jwt-weak-hmac-secret"
+    ],
+    "forbidden_rule_ids": [
+      "jwt-alg-none",
+      "jwt-no-expiration",
+      "jwt-expired-but-sent",
+      "jwt-sensitive-claim"
+    ]
+  },
+  {
+    "id": "jwt-no-expiration",
+    "description": "JWT HS256 con secreto fuerte y SIN claim exp: solo jwt-no-expiration.",
+    "method": "GET",
+    "url": "https://api.lab.test/me",
+    "request_headers": {
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ4In0.oZo2QG7DWFOKBtK78hSaJNNqNjU35CB-8cE_ceGc_eU"
+    },
+    "response_headers": {
+      "Content-Type": "application/json"
+    },
+    "response_body": "{\"ok\":true}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [
+      "jwt-no-expiration"
+    ],
+    "forbidden_rule_ids": [
+      "jwt-alg-none",
+      "jwt-weak-hmac-secret",
+      "jwt-expired-but-sent",
+      "jwt-sensitive-claim"
+    ]
+  },
+  {
+    "id": "jwt-sensitive-claim",
+    "description": "JWT con un claim 'password' en el payload: solo jwt-sensitive-claim (exp futuro, secreto fuerte).",
+    "method": "GET",
+    "url": "https://api.lab.test/me",
+    "request_headers": {
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ4IiwiZXhwIjo5OTk5OTk5OTk5LCJwYXNzd29yZCI6InAifQ.u8uTp9gDvXhFF_ECD1FFjpdTQlJz2XVDCuG3YJ4TzdA"
+    },
+    "response_headers": {
+      "Content-Type": "application/json"
+    },
+    "response_body": "{\"ok\":true}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [
+      "jwt-sensitive-claim"
+    ],
+    "forbidden_rule_ids": [
+      "jwt-alg-none",
+      "jwt-weak-hmac-secret",
+      "jwt-no-expiration",
+      "jwt-expired-but-sent"
+    ]
+  },
+  {
+    "id": "jwt-expired-but-sent",
+    "description": "JWT HS256 (secreto fuerte) ya vencido todavia en el trafico: solo jwt-expired-but-sent.",
+    "method": "GET",
+    "url": "https://api.lab.test/me",
+    "request_headers": {
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ4IiwiZXhwIjoxMDAwMDAwMDAwfQ.a1Qq5IrmbqpdODCnDBHJK7J-XT7_tglB171wkdGvv3k"
+    },
+    "response_headers": {
+      "Content-Type": "application/json"
+    },
+    "response_body": "{\"ok\":true}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [
+      "jwt-expired-but-sent"
+    ],
+    "forbidden_rule_ids": [
+      "jwt-alg-none",
+      "jwt-weak-hmac-secret",
+      "jwt-no-expiration",
+      "jwt-sensitive-claim"
+    ]
+  },
+  {
+    "id": "jwt-healthy-token-no-findings",
+    "description": "JWT HS256 con secreto fuerte, exp futuro y sin claims sensibles: NO debe generar ningun hallazgo de JWT (guarda de falsos positivos).",
+    "method": "GET",
+    "url": "https://api.lab.test/me",
+    "request_headers": {
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ4IiwiZXhwIjo5OTk5OTk5OTk5fQ.9UmIll7tpqKI_pUDSnxcpXEncHR8PXVHCXXZa69-hpg"
+    },
+    "response_headers": {
+      "Content-Type": "application/json"
+    },
+    "response_body": "{\"ok\":true}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": [
+      "jwt-alg-none",
+      "jwt-weak-hmac-secret",
+      "jwt-no-expiration",
+      "jwt-expired-but-sent",
+      "jwt-sensitive-claim"
+    ]
+  }
+]

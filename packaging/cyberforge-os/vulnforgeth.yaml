@@ -1,0 +1,50 @@
+schema_version: 1
+name: vulnforgeth
+display_name: "VulnForgeTH"
+category: web-pentesting
+description: "Auditoria de seguridad web: escaner pasivo y activo, cadenas de ataque entre subdominios, evidencia firmada y un motor de validacion que mide precision y falsos positivos"
+homepage: "https://cyberforge-os.org/vulnforgeth"
+license: "Propietaria (gratuita; funciones Pro con licencia)"
+maintainer_note: >
+  Herramienta propia del autor de CyberForge OS (no publicada en PyPI ni en
+  ningun repo publico). Empaquetada como .deb propio a partir de su codigo
+  fuente (ver packaging/recipes/vulnforgeth/build.sh), con dependencias
+  embebidas en un venv propio dentro del paquete (PySide6 recortado a los
+  modulos que la app usa: QtCore/Gui/Widgets/Svg/Charts). Expone vulnforgeth
+  (interfaz grafica) y vulnforgeth-cli (linea de comandos: scan, ci-gate,
+  validate, validate-live). Los datos de usuario van en ~/.vulnforge. Las
+  funciones Pro (informes con marca propia, el comando monitor y los tickets a
+  GitHub/Jira) se activan
+  con una clave de licencia desde el boton "Pro" de la app; la programacion
+  automatica del monitoreo desde la interfaz solo existe en Windows (usa el
+  Programador de Tareas). Playwright (crawler con navegador real) no viene
+  incluido: la app avisa en el panel si falta.
+
+versions:
+  latest: "1.0.3"
+  pinned: null
+
+install:
+  backend: apt
+  isolation: none
+  source: vulnforgeth
+
+dependencies:
+  runtime: []
+  system: []
+
+conflicts: []
+
+platform:
+  - amd64
+
+privileges:
+  required: user
+
+network:
+  requires_internet_at_install: true
+
+status:
+  tested: true
+  last_verified: "2026-12-09"
+  ci_check: pending  # probado instalando el .deb en un Debian 13 (WSL); falta confirmarlo dentro de la ISO

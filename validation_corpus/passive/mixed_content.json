@@ -1,0 +1,41 @@
+[
+  {
+    "id": "mixed-content-http-script-on-https-page",
+    "description": "Pagina HTTPS que carga un script por http://: debe detectarse mixed-content.",
+    "method": "GET",
+    "url": "https://lab.test/home",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/html"},
+    "response_body": "<html><head><script src=\"http://cdn.inseguro.test/a.js\"></script></head><body>x</body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": ["mixed-content"],
+    "forbidden_rule_ids": []
+  },
+  {
+    "id": "no-mixed-content-all-https-resources",
+    "description": "Pagina HTTPS cuyos recursos son todos https://: NO debe reportar mixed-content.",
+    "method": "GET",
+    "url": "https://lab.test/home",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/html"},
+    "response_body": "<html><head><script src=\"https://cdn.seguro.test/a.js\"></script><link href=\"https://cdn.seguro.test/a.css\"></head><body>x</body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": ["mixed-content"]
+  },
+  {
+    "id": "http-page-is-not-mixed-content",
+    "description": "Una pagina servida por HTTP (no HTTPS) con recursos http:// NO es contenido mixto.",
+    "method": "GET",
+    "url": "http://lab.test/home",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/html"},
+    "response_body": "<html><head><script src=\"http://cdn.test/a.js\"></script></head><body>x</body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": ["mixed-content"]
+  }
+]

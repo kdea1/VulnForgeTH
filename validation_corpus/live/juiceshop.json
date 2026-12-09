@@ -1,0 +1,31 @@
+{
+  "name": "OWASP Juice Shop",
+  "base_url": "http://127.0.0.1:3000",
+  "note": "PLANTILLA. Los expected_rule_ids estan VACIOS a proposito: el ground-truth de una app viva es version-dependiente y no debe inventarse. Flujo honesto para completarlo: 1) levantar el objetivo ('docker run --rm -p 3000:3000 bkimminich/juice-shop' o 'validate-live juiceshop.json --docker-image bkimminich/juice-shop'); 2) correr 'validate-live juiceshop.json --strict' para VER que rule_id dispara cada probe; 3) codificar como expected_rule_ids solo los verdaderos positivos confirmados a mano, y como forbidden_rule_ids el ruido que un endpoint seguro no deberia dar. Recien ahi el objetivo gatea de verdad.",
+  "probes": [
+    {
+      "id": "product-search",
+      "description": "Busqueda de productos: punto de inyeccion SQL documentado en Juice Shop.",
+      "method": "GET",
+      "path": "/rest/products/search?q=test",
+      "expected_rule_ids": [],
+      "forbidden_rule_ids": []
+    },
+    {
+      "id": "product-by-id",
+      "description": "Detalle de producto por id: candidato a IDOR/SQLi segun version.",
+      "method": "GET",
+      "path": "/api/Products/1",
+      "expected_rule_ids": [],
+      "forbidden_rule_ids": []
+    },
+    {
+      "id": "static-root",
+      "description": "Raiz estatica: guarda de falsos positivos (no deberia dar inyecciones).",
+      "method": "GET",
+      "path": "/",
+      "expected_rule_ids": [],
+      "forbidden_rule_ids": []
+    }
+  ]
+}

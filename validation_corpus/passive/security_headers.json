@@ -1,0 +1,89 @@
+[
+  {
+    "id": "headers-all-missing-html-https",
+    "description": "Pagina HTML por HTTPS sin ningun encabezado de seguridad: deben detectarse los 5 (HSTS, X-Content-Type-Options, CSP, clickjacking, Referrer-Policy).",
+    "method": "GET",
+    "url": "https://lab.test/",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/html; charset=utf-8"},
+    "response_body": "<html><body>hola</body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [
+      "missing-hsts",
+      "missing-x-content-type-options",
+      "missing-csp",
+      "missing-frame-protection",
+      "missing-referrer-policy"
+    ],
+    "forbidden_rule_ids": []
+  },
+  {
+    "id": "headers-all-present-hardened",
+    "description": "Pagina HTML por HTTPS con todos los encabezados de seguridad presentes: NINGUNO de los missing-* debe dispararse (guarda de falsos positivos).",
+    "method": "GET",
+    "url": "https://lab.test/panel",
+    "request_headers": {},
+    "response_headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "response_body": "<html><body>ok</body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": [
+      "missing-hsts",
+      "missing-x-content-type-options",
+      "missing-csp",
+      "missing-frame-protection",
+      "missing-referrer-policy"
+    ]
+  },
+  {
+    "id": "frame-protection-via-csp-frame-ancestors",
+    "description": "Sin X-Frame-Options pero con frame-ancestors en la CSP: NO debe reportarse clickjacking (ni CSP ausente).",
+    "method": "GET",
+    "url": "https://lab.test/view",
+    "request_headers": {},
+    "response_headers": {
+      "Content-Type": "text/html; charset=utf-8",
+      "Strict-Transport-Security": "max-age=31536000",
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+      "Referrer-Policy": "no-referrer"
+    },
+    "response_body": "<html><body>ok</body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": ["missing-frame-protection", "missing-csp"]
+  },
+  {
+    "id": "non-html-json-does-not-trigger-html-only-headers",
+    "description": "Respuesta JSON (no HTML) por HTTPS con HSTS y nosniff: las reglas que son solo-HTML (CSP, clickjacking, Referrer-Policy) NO deben dispararse.",
+    "method": "GET",
+    "url": "https://api.lab.test/data",
+    "request_headers": {},
+    "response_headers": {
+      "Content-Type": "application/json",
+      "Strict-Transport-Security": "max-age=31536000",
+      "X-Content-Type-Options": "nosniff"
+    },
+    "response_body": "{\"ok\":true}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": [
+      "missing-csp",
+      "missing-frame-protection",
+      "missing-referrer-policy",
+      "missing-hsts",
+      "missing-x-content-type-options"
+    ]
+  }
+]

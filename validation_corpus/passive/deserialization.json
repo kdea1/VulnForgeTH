@@ -1,0 +1,41 @@
+[
+  {
+    "id": "java-serialized-object-in-cookie",
+    "description": "Cookie de solicitud con la firma base64 de un objeto Java serializado (rO0AB...): debe detectarse java-serialized-object-marker.",
+    "method": "GET",
+    "url": "https://lab.test/app",
+    "request_headers": {"Cookie": "state=rO0ABXNyABBleGFtcGxlLk9iamVjdAABAgAAeHA="},
+    "response_headers": {"Content-Type": "application/json"},
+    "response_body": "{\"ok\":true}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": ["java-serialized-object-marker"],
+    "forbidden_rule_ids": ["php-serialized-object-marker"]
+  },
+  {
+    "id": "php-serialized-object-in-body",
+    "description": "Cuerpo con el formato nativo de serializacion de PHP (O:4:\"User\":...): debe detectarse php-serialized-object-marker.",
+    "method": "GET",
+    "url": "https://lab.test/profile",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/plain"},
+    "response_body": "O:4:\"User\":2:{s:4:\"name\";s:3:\"bob\";s:4:\"role\";s:4:\"user\";}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": ["php-serialized-object-marker"],
+    "forbidden_rule_ids": ["java-serialized-object-marker"]
+  },
+  {
+    "id": "no-serialized-markers-clean",
+    "description": "Cookie y cuerpo normales sin ninguna firma de serializacion: NO debe reportar marcadores Java ni PHP (guarda de falsos positivos).",
+    "method": "GET",
+    "url": "https://lab.test/app",
+    "request_headers": {"Cookie": "session=abc123def456"},
+    "response_headers": {"Content-Type": "application/json"},
+    "response_body": "{\"user\":\"bob\",\"id\":1,\"role\":\"user\"}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": ["java-serialized-object-marker", "php-serialized-object-marker"]
+  }
+]

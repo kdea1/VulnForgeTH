@@ -1,0 +1,4 @@
+# Dependencias solo para desarrollo/empaquetado, no para ejecutar la
+# aplicacion desde el codigo fuente (eso alcanza con requirements.txt).
+-r requirements.txt
+pyinstaller>=6.0,<7.0

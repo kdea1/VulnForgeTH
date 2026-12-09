@@ -1,0 +1,19 @@
+[project]
+name = "vulnforge-th"
+version = "1.1.0"
+description = "Plataforma modular de auditoria de seguridad web - Fase 1"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+markers = [
+    "network: toca DNS publico real (example.com / *.invalid, RFC 2606); requiere salida a internet.",
+]

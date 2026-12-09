@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=VulnForgeTH
+GenericName=Auditoria de seguridad web
+Comment=Escaner pasivo y activo, cadenas de ataque y evidencia reproducible
+Exec=vulnforgeth
+Icon=vulnforgeth
+Terminal=false
+Categories=Network;Security;
+Keywords=pentest;web;seguridad;auditoria;

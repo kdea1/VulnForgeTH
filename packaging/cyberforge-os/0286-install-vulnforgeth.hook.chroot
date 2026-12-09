@@ -1,0 +1,46 @@
+#!/bin/bash
+# Instala VulnForgeTH (herramienta propia del autor de CyberForge OS, ver
+# tools-index/manifests/web-pentesting/vulnforgeth.yaml) directo en el build,
+# para que aparezca ya lista en el menu junto a OSINTH y HT Forge.
+#
+# Copia del criterio de 0285-install-osinth.hook.chroot: la instalacion es NO
+# FATAL. Si el repo propio no responde en build-time (o la clave embebida no
+# coincide con la que firma el repo real), el build sigue, y el servicio de
+# primer arranque (cyberforge-apt-repo-setup) deja el repo configurado en el
+# sistema ya booteado, donde `cyberforge install vulnforgeth` funciona igual.
+#
+# Mismas claves/URL que 0285 y que cyberforge-apt-repo-setup.sh (reusadas, no
+# inventadas) -- asi el keyring/sources que deja este hook son identicos a los
+# que ese script volveria a escribir (idempotente).
+#
+# CRITICO: si apt-get update/install fallan aca, hay que DESHACER el keyring/
+# sources que este mismo hook acaba de escribir antes de seguir. Sin ese
+# cleanup, los hooks que corren DESPUES (Chrome, VSCode, cualquiera que llame
+# apt-get update) heredan un repo roto y fallan TODOS, aunque no tengan nada
+# que ver con VulnForgeTH (paso de verdad con OSINTH: "Missing key ...").
+#
+# Debe correr DESPUES de 0285 (por eso el numero 0286).
+set -e
+
+KEYRING=/etc/apt/keyrings/cyberforge-tools.gpg
+SOURCES=/etc/apt/sources.list.d/cyberforge-tools.list
+REPO_URL="http://dl.hackingteamoficcial.uk/cyberforge-apt"
+
+cleanup_repo() {
+  rm -f "$KEYRING" "$SOURCES"
+  echo "ADVERTENCIA: no se pudo instalar VulnForgeTH en build-time (repo no alcanzable o firma invalida) -- se revirtio el repo para no romper los hooks siguientes. El servicio de primer arranque la deja disponible igual al bootear (cyberforge install vulnforgeth), solo que no aparecera preinstalada desde el minuto cero." >&2
+}
+
+mkdir -p /etc/apt/keyrings
+gpg --dearmor < /usr/share/cyberforge/keys/cyberforge-tools.asc > "$KEYRING"
+
+cat > "$SOURCES" <<EOF
+deb [signed-by=$KEYRING] $REPO_URL cyberforge main
+EOF
+
+if apt-get update && apt-get install -y vulnforgeth; then
+  echo "VulnForgeTH instalado correctamente"
+else
+  cleanup_repo
+  apt-get update || true
+fi

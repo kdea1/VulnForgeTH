@@ -1,0 +1,58 @@
+[
+  {
+    "id": "server-and-powered-by-banners",
+    "description": "Server con version y X-Powered-By presentes: deben detectarse server-banner-version y x-powered-by-disclosure.",
+    "method": "GET",
+    "url": "https://lab.test/",
+    "request_headers": {},
+    "response_headers": {
+      "Content-Type": "application/json",
+      "Server": "Apache/2.4.41 (Ubuntu)",
+      "X-Powered-By": "PHP/8.1.2"
+    },
+    "response_body": "{\"ok\":true}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": ["server-banner-version", "x-powered-by-disclosure"],
+    "forbidden_rule_ids": []
+  },
+  {
+    "id": "server-banner-without-version",
+    "description": "Server sin numero de version (solo 'Apache'): NO debe reportarse server-banner-version.",
+    "method": "GET",
+    "url": "https://lab.test/",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "application/json", "Server": "Apache"},
+    "response_body": "{\"ok\":true}",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": ["server-banner-version", "x-powered-by-disclosure"]
+  },
+  {
+    "id": "stack-trace-in-response-body",
+    "description": "El cuerpo contiene una traza de error de Python: debe detectarse stack-trace-exposed.",
+    "method": "GET",
+    "url": "https://lab.test/boom",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/html"},
+    "response_body": "<pre>Traceback (most recent call last):\n  File \"app.py\", line 10, in handler\n    raise ValueError(x)\nValueError: 1</pre>",
+    "status_code": 500,
+    "engine": "passive",
+    "expected_rule_ids": ["stack-trace-exposed"],
+    "forbidden_rule_ids": []
+  },
+  {
+    "id": "clean-page-no-stack-trace",
+    "description": "Pagina normal sin traza ni banners: NO debe reportar stack-trace-exposed ni los banners.",
+    "method": "GET",
+    "url": "https://lab.test/ok",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/html"},
+    "response_body": "<html><body>Todo en orden. Index of articles disponibles.</body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": ["stack-trace-exposed", "server-banner-version", "x-powered-by-disclosure"]
+  }
+]

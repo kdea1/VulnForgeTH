@@ -1,0 +1,41 @@
+[
+  {
+    "id": "csrf-post-form-without-token",
+    "description": "Formulario POST sin ningun campo con pinta de token anti-CSRF: debe detectarse csrf-missing-token.",
+    "method": "GET",
+    "url": "https://lab.test/transfer",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/html"},
+    "response_body": "<html><body><form method=\"post\" action=\"/transfer\"><input name=\"amount\"><input name=\"to\"><button>Enviar</button></form></body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": ["csrf-missing-token"],
+    "forbidden_rule_ids": []
+  },
+  {
+    "id": "csrf-post-form-with-token-field",
+    "description": "Formulario POST con un campo oculto csrf_token: NO debe reportarse csrf-missing-token (guarda de falsos positivos).",
+    "method": "GET",
+    "url": "https://lab.test/transfer",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/html"},
+    "response_body": "<html><body><form method=\"post\" action=\"/transfer\"><input type=\"hidden\" name=\"csrf_token\" value=\"abc\"><input name=\"amount\"><button>Enviar</button></form></body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": ["csrf-missing-token"]
+  },
+  {
+    "id": "csrf-get-form-is-not-flagged",
+    "description": "Formulario GET (no cambia estado): NO debe reportarse csrf-missing-token.",
+    "method": "GET",
+    "url": "https://lab.test/search",
+    "request_headers": {},
+    "response_headers": {"Content-Type": "text/html"},
+    "response_body": "<html><body><form method=\"get\" action=\"/search\"><input name=\"q\"><button>Buscar</button></form></body></html>",
+    "status_code": 200,
+    "engine": "passive",
+    "expected_rule_ids": [],
+    "forbidden_rule_ids": ["csrf-missing-token"]
+  }
+]

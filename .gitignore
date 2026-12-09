@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+installer/output/
+.pytest_cache/
+*.db
+*.db-journal
+projects/*.vfproj
+.idea/
+.vscode/
+*.log
+*.pem

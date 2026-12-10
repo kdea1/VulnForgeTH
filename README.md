@@ -138,6 +138,26 @@ python -m venv .venv
 (Requiere que `src/` este en el `PYTHONPATH`; con `pyproject.toml` ya
 configurado, tambien puedes instalar en modo editable: `pip install -e .`)
 
+## Instalacion en Linux (Debian / Ubuntu)
+
+Requiere Python 3.10 o superior.
+
+```bash
+sudo apt update
+sudo apt install -y git python3-venv libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 libxcb-shape0 libfontconfig1 libdbus-1-3
+git clone https://github.com/kdea1/VulnForgeTH.git
+cd VulnForgeTH
+python3 -m venv .venv
+./.venv/bin/pip install -r requirements.txt
+PYTHONPATH=src ./.venv/bin/python -m vulnforge.main
+```
+
+Para volver a abrirla, entra en la carpeta `VulnForgeTH` y repite el ultimo comando.
+
+Probado en Debian 13 (Python 3.13) sobre WSL, sin sesion grafica real: la
+aplicacion arranca, pero no se ha revisado en un escritorio Linux. La
+programacion automatica del monitoreo desde la interfaz solo existe en Windows.
+
 ## Ejecutar las pruebas
 
 ```bash
